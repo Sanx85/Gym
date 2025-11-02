@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OTP Verification - Your Health App</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="Assets/js/tailwind_config.js"></script>
+    <link rel="stylesheet" href="Assets/css/styles.css">
+    
+</head>
+<body class="flex justify-center bg-gray-100">
+    <div class="main-container shadow-2xl bg-white flex flex-col min-h-screen w-full">
+        
+        <div class="relative h-64 bg-gray-200 overflow-hidden" 
+            style="background-image: url('https://gy.1roofai.host/food.3.jpg'); background-size: cover; background-position: center;">
+            
+            <div class="absolute inset-x-0 bottom-0 h-1/4 bg-white rounded-t-[40px] transform translate-y-px"></div>
+        </div>
+        
+        <div class="**px-0 py-4 md:p-8** pt-0 flex-grow flex flex-col justify-between">
+            
+            <div class="**px-4**">
+                <h1 class="text-3xl font-extrabold text-primary-dark mb-3 mt-8">
+                    Verify Account
+                </h1>
+                <p class="text-gray-500 mb-10">
+                    Enter the 4-digit code sent to your mobile number.
+                </p>
+
+                <form id="otpForm" class="flex justify-center space-x-3 mb-12">
+                    <input type="text" name="otp1" maxlength="1" pattern="[0-9]" inputmode="numeric" 
+                            class="w-12 h-14 text-2xl text-center font-bold text-primary-dark 
+                                        bg-soft-gray rounded-xl border border-gray-300 focus:border-app-orange 
+                                        focus:ring-2 focus:ring-app-orange/50 focus:shadow-md focus:outline-none transition-all
+                                        flex items-center justify-center"
+                            id="otp1">
+                    <input type="text" name="otp2" maxlength="1" pattern="[0-9]" inputmode="numeric" 
+                            class="w-12 h-14 text-2xl text-center font-bold text-primary-dark 
+                                        bg-soft-gray rounded-xl border border-gray-300 focus:border-app-orange 
+                                        focus:ring-2 focus:ring-app-orange/50 focus:shadow-md focus:outline-none transition-all
+                                        flex items-center justify-center"
+                            id="otp2">
+                    <input type="text" name="otp3" maxlength="1" pattern="[0-9]" inputmode="numeric" 
+                            class="w-12 h-14 text-2xl text-center font-bold text-primary-dark 
+                                        bg-soft-gray rounded-xl border border-gray-300 focus:border-app-orange 
+                                        focus:ring-2 focus:ring-app-orange/50 focus:shadow-md focus:outline-none transition-all"
+                            id="otp3">
+                    <input type="text" name="otp4" maxlength="1" pattern="[0-9]" inputmode="numeric" 
+                            class="w-12 h-14 text-2xl text-center font-bold text-primary-dark 
+                                        bg-soft-gray rounded-xl border border-gray-300 focus:border-app-orange 
+                                        focus:ring-2 focus:ring-app-orange/50 focus:shadow-md focus:outline-none transition-all"
+                            id="otp4">
+                </form>
+
+                <div class="text-center mb-8">
+                    <p class="text-gray-600">
+                        Didn't receive an OTP? 
+                        <a href="#" class="text-app-orange font-semibold hover:underline transition-colors">Resend OTP</a>
+                    </p>
+                </div>
+            </div>
+
+            <div class="w-full pb-8 mt-auto **px-4**">
+                <button onclick="window.location.href='dashboard.html'" 
+                        class="w-full py-4 px-6 bg-app-orange text-white font-semibold rounded-xl 
+                                    shadow-2xl shadow-orange-400/50 
+                                    hover:shadow-lg transition-all 
+                                    focus:outline-none focus:ring-4 focus:ring-app-orange/50">
+                    Submit
+                </button>
+            </div>
+        </div>
+        
+    </div>
+    <script src="Assets/js/javascript.js"></script>
+    <script>
+        const otpInputs = document.querySelectorAll('#otpForm input');
+        
+        otpInputs.forEach((input, index) => {
+            input.addEventListener('input', (e) => {
+                if (e.target.value.length === 1 && index < otpInputs.length - 1) {
+                    otpInputs[index + 1].focus();
+                }
+            });
+
+            input.addEventListener('keydown', (e) => {
+                if (e.key === 'Backspace' && e.target.value.length === 0 && index > 0) {
+                    otpInputs[index - 1].focus();
+                }
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customize Your Plan - GymBite</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="Assets/js/tailwind_config.js"></script>
+    <link rel="stylesheet" href="Assets/css/styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        /* Custom styling for the radio button and selected state */
+        .radio-icon {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            border: 2px solid #e5e7eb; /* default border: gray-200 */
+            transition: all 0.2s ease;
+        }
+
+        input[type="radio"]:checked + label .radio-icon {
+            border-color: #FF8C00; /* app-orange */
+            background-color: #FF8C00;
+        }
+        
+        input[type="radio"]:checked + label .radio-icon svg {
+            opacity: 1;
+        }
+
+        .meal-card-option input[type="radio"]:checked + label {
+            border-color: #FF8C00; /* app-orange for checked card border */
+        }
+    </style>
+</head>
+<body class="flex justify-center bg-gray-100 font-sans">
+    <div class="main-container shadow-2xl bg-white flex flex-col min-h-screen w-full max-w-sm">
+
+        <!-- Fixed Top Header -->
+        <div class="sticky top-0 z-20 bg-white shadow-sm border-b border-gray-100">
+            <div class="flex items-center justify-between p-4">
+                <svg onclick="window.location.href='subscription.html'" class="w-6 h-6 text-gray-500 cursor-pointer hover:text-app-orange" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
+                <h1 class="text-xl font-bold text-gray-800">Customize Your Week</h1>
+                <span class="text-app-orange font-semibold text-sm cursor-pointer hover:underline">Reset</span>
+            </div>
+            
+            <!-- Day Selector (Horizontal Scroll) -->
+            <div class="flex space-x-4 overflow-x-auto p-2 border-t border-gray-100">
+                <div class="flex-shrink-0 text-center cursor-pointer px-3 py-1 rounded-full bg-app-orange text-white font-semibold text-sm shadow-md">Mon</div>
+                <div class="flex-shrink-0 text-center cursor-pointer px-3 py-1 rounded-full bg-gray-100 text-gray-600 font-medium text-sm hover:bg-gray-200">Tue</div>
+                <div class="flex-shrink-0 text-center cursor-pointer px-3 py-1 rounded-full bg-gray-100 text-gray-600 font-medium text-sm hover:bg-gray-200">Wed</div>
+                <div class="flex-shrink-0 text-center cursor-pointer px-3 py-1 rounded-full bg-gray-100 text-gray-600 font-medium text-sm hover:bg-gray-200">Thu</div>
+                <div class="flex-shrink-0 text-center cursor-pointer px-3 py-1 rounded-full bg-gray-100 text-gray-600 font-medium text-sm hover:bg-gray-200">Fri</div>
+                <div class="flex-shrink-0 text-center cursor-pointer px-3 py-1 rounded-full bg-gray-100 text-gray-600 font-medium text-sm hover:bg-gray-200">Sat</div>
+                <div class="flex-shrink-0 text-center cursor-pointer px-3 py-1 rounded-full bg-gray-100 text-gray-600 font-medium text-sm hover:bg-gray-200">Sun</div>
+            </div>
+        </div>
+
+        <!-- Scrollable Meal Cards Area -->
+        <div class="flex-grow overflow-y-auto p-4 pb-20"> 
+
+            <h2 class="text-lg font-bold text-primary-dark mb-4">Breakfast Options</h2>
+            
+            <div class="space-y-4 mb-8">
+                <!-- Meal Card 1: PowerFuel Bowl -->
+                <div class="meal-card-option relative bg-white rounded-xl shadow-lg border-2 border-gray-100">
+                    <input type="radio" id="meal1" name="breakfast" value="PowerFuel" class="hidden">
+                    <label for="meal1" class="w-full h-full p-4 flex items-center justify-between cursor-pointer transition-all duration-200">
+                        <div class="flex items-center flex-grow">
+                            <img src="https://gy.1roofai.host/img/food9.jpeg" alt="PowerFuel Bowl" class="w-16 h-16 object-cover rounded-lg mr-4">
+                            <div>
+                                <h3 class="font-bold text-gray-800 text-base">PowerFuel Bowl</h3>
+                                <p class="text-gray-500 text-sm">16.4g Protein | 140 Kcal</p>
+                                <p class="text-app-orange font-semibold text-xs mt-1">₹155.00</p>
+                            </div>
+                        </div>
+                        <!-- Custom Radio Icon -->
+                        <div class="radio-icon flex items-center justify-center ml-auto">
+                            <svg class="w-4 h-4 text-white opacity-0 transition-opacity" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg>
+                        </div>
+                    </label>
+                </div>
+                
+                <!-- Meal Card 2: EggFit (Selected by default) -->
+                <div class="meal-card-option relative bg-white rounded-xl shadow-lg border-2 border-app-orange">
+                    <input type="radio" id="meal2" name="breakfast" value="EggFit" checked class="hidden">
+                    <label for="meal2" class="w-full h-full p-4 flex items-center justify-between cursor-pointer transition-all duration-200">
+                         <div class="flex items-center flex-grow">
+                            <img src="https://gy.1roofai.host/food.jpg" alt="EggFit" class="w-16 h-16 object-cover rounded-lg mr-4">
+                            <div>
+                                <h3 class="font-bold text-gray-800 text-base">EggFit Scramble</h3>
+                                <p class="text-gray-500 text-sm">15g Protein | 120 Kcal</p>
+                                <p class="text-app-orange font-semibold text-xs mt-1">₹120.00</p>
+                            </div>
+                        </div>
+                        <!-- Custom Radio Icon -->
+                        <div class="radio-icon flex items-center justify-center ml-auto bg-app-orange border-app-orange">
+                            <svg class="w-4 h-4 text-white opacity-100 transition-opacity" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg>
+                        </div>
+                    </label>
+                </div>
+            </div>
+
+            <h2 class="text-lg font-bold text-primary-dark mb-4">Lunch/Dinner Options</h2>
+
+            <div class="space-y-4">
+                <!-- Meal Card 3: Grilled Chicken Salad -->
+                <div class="meal-card-option relative bg-white rounded-xl shadow-lg border-2 border-gray-100">
+                    <input type="radio" id="meal3" name="lunch_dinner" value="ChickenSalad" class="hidden">
+                    <label for="meal3" class="w-full h-full p-4 flex items-center justify-between cursor-pointer transition-all duration-200">
+                         <div class="flex items-center flex-grow">
+                            <img src="https://gy.1roofai.host/img/food8.jpeg" alt="Grilled Chicken Salad" class="w-16 h-16 object-cover rounded-lg mr-4">
+                            <div>
+                                <h3 class="font-bold text-gray-800 text-base">Grilled Chicken Salad</h3>
+                                <p class="text-gray-500 text-sm">30g Protein | 280 Kcal</p>
+                                <p class="text-app-orange font-semibold text-xs mt-1">₹280.00</p>
+                            </div>
+                        </div>
+                        <div class="radio-icon flex items-center justify-center ml-auto">
+                            <svg class="w-4 h-4 text-white opacity-0 transition-opacity" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg>
+                        </div>
+                    </label>
+                </div>
+                
+                <!-- Meal Card 4: Salmon & Veggies -->
+                <div class="meal-card-option relative bg-white rounded-xl shadow-lg border-2 border-gray-100">
+                    <input type="radio" id="meal4" name="lunch_dinner" value="Salmon" class="hidden">
+                    <label for="meal4" class="w-full h-full p-4 flex items-center justify-between cursor-pointer transition-all duration-200">
+                         <div class="flex items-center flex-grow">
+                            <img src="https://gy.1roofai.host/img/food7.jpeg" alt="Salmon & Veggies" class="w-16 h-16 object-cover rounded-lg mr-4">
+                            <div>
+                                <h3 class="font-bold text-gray-800 text-base">Salmon & Veggies</h3>
+                                <p class="text-gray-500 text-sm">35g Protein | 350 Kcal</p>
+                                <p class="text-app-orange font-semibold text-xs mt-1">₹350.00</p>
+                            </div>
+                        </div>
+                        <div class="radio-icon flex items-center justify-center ml-auto">
+                            <svg class="w-4 h-4 text-white opacity-0 transition-opacity" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg>
+                        </div>
+                    </label>
+                </div>
+            </div>
+
+        </div>
+        
+        <!-- Fixed Bottom Action Bar -->
+        <div class="sticky bottom-0 z-20 p-4 bg-white border-t border-gray-200 shadow-2xl">
+            <div class="flex justify-between items-center mb-3">
+                <p class="text-sm font-medium text-gray-600">Estimated Daily Cost</p>
+                <p class="text-lg font-bold text-primary-dark" id="total-price">₹400.00</p>
+            </div>
+            <button onclick="alert('Proceeding to next day selection or Checkout.')"
+                    class="w-full py-3 bg-app-orange text-white font-semibold rounded-xl shadow-lg hover:opacity-90 transition-opacity">
+                Save & Continue
+            </button>
+        </div>
+    </div>
+    
+    <script>
+        // Function to update the card borders and price display when a radio button changes
+        const updateSelection = (radio) => {
+            const card = radio.closest('.meal-card-option');
+            const parent = radio.closest('.space-y-4');
+            const allRadiosInGroup = parent.querySelectorAll(`input[name="${radio.name}"]`);
+
+            // 1. Deselect all cards in the group
+            allRadiosInGroup.forEach(r => {
+                const c = r.closest('.meal-card-option');
+                c.classList.remove('border-app-orange');
+                c.classList.add('border-gray-100');
+            });
+
+            // 2. Select the current card
+            card.classList.add('border-app-orange');
+            card.classList.remove('border-gray-100');
+            
+            // 3. Update the total price
+            updateTotalPrice();
+        };
+
+        // Price calculation function
+        const updateTotalPrice = () => {
+             const selectedBreakfast = document.querySelector('input[name="breakfast"]:checked');
+             const selectedLunchDinner = document.querySelector('input[name="lunch_dinner"]:checked');
+             let total = 0;
+
+             // Helper to get price from the selected radio's label
+             const getPrice = (radio) => {
+                 if (!radio) return 0;
+                 const priceElement = radio.nextElementSibling.querySelector('.font-semibold');
+                 const priceText = priceElement ? priceElement.textContent : '₹0.00';
+                 // Strip non-numeric characters except the dot
+                 return parseFloat(priceText.replace('₹', '').trim()); 
+             };
+             
+             total += getPrice(selectedBreakfast);
+             total += getPrice(selectedLunchDinner);
+             
+             document.getElementById('total-price').textContent = `₹${total.toFixed(2)}`;
+        };
+
+        // Initialize listeners and state on load
+        document.querySelectorAll('input[type="radio"]').forEach(radio => {
+            // Add change listener
+            radio.addEventListener('change', (e) => updateSelection(e.target));
+            
+            // Initial state check
+            if (radio.checked) {
+                updateSelection(radio);
+            }
+        });
+
+        // Initial total calculation
+        updateTotalPrice();
+    </script>
+</body>
+</html>
